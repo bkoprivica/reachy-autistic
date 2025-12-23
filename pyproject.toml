@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reachy-autistic"
+version = "0.1.0"
+description = "Hormonal co-regulation loops for Reachy Mini (simulation, Lite, Wireless)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Reach Autistic Contributors"}]
+dependencies = [
+  "numpy>=1.24",
+  "PyYAML>=6.0",
+  "reachy-mini>=0.1.0",
+]
+
+[project.optional-dependencies]
+lite = [
+  "reachy-mini>=0.1.0",
+]
+sim = [
+  "reachy-mini[mujoco]>=0.1.0",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
